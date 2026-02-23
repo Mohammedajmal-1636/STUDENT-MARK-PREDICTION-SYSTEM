@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 600px;">
+    <div class="card-body text-center">
+        <h3>Performance Prediction for {{ user }}</h3>
+        <div class="display-4">
+            {% if category == 'Safe' %}🟢{% elif category == 'At-Risk' %}🟡{% else %}🔴{% endif %}
+            {{ category }}
+        </div>
+        <p>Predicted Category</p>
+        <span class="badge bg-{{ 'success' if category == 'Safe' else 'warning' if category == 'At-Risk' else 'danger' }}">{{ category }}</span>
+        <br><a href="/predict" class="btn btn-primary mt-3">Predict Again</a>
+    </div>
+</div>
+<div class="card mx-auto mt-4" style="max-width: 600px;">
+    <div class="card-body">
+        <h5>Performance Insights & Recommendations</h5>
+        <ul>
+            {% for suggestion in suggestions %}
+            <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

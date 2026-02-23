@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+            <a href="/predict" class="list-group-item list-group-item-action">Predict Marks</a>
+            <a href="/history" class="list-group-item list-group-item-action active">History</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h2>Prediction History</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Attendance</th>
+                    <th>Internal Marks</th>
+                    <th>Assignment</th>
+                    <th>Study Hours</th>
+                    <th>Predicted Marks</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>{{ item.attendance }}</td>
+                    <td>{{ item.internal_marks }}</td>
+                    <td>{{ item.assignment }}</td>
+                    <td>{{ item.study_hours }}</td>
+                    <td>{{ item.predicted }}</td>
+                    <td>{{ item.grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

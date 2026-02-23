@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+            <a href="/predict" class="list-group-item list-group-item-action active">Predict Marks</a>
+            <a href="/history" class="list-group-item list-group-item-action">History</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-body">
+                <h3>Predict Your Marks</h3>
+                <form method="post" class="row g-3">
+                    <div class="col-md-6">
+                        <label>Attendance (%)</label>
+                        <input type="number" name="attendance" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Internal Marks</label>
+                        <input type="number" name="internal_marks" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Assignment Score</label>
+                        <input type="number" name="assignment" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Study Hours</label>
+                        <input type="number" name="study_hours" class="form-control" required>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary">Predict</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

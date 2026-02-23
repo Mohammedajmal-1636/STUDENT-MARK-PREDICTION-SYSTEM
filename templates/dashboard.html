@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="/dashboard" class="list-group-item list-group-item-action active">Dashboard</a>
+            <a href="/predict" class="list-group-item list-group-item-action">Predict Marks</a>
+            <a href="/history" class="list-group-item list-group-item-action">History</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h2>Dashboard</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Total Predictions</h5>
+                        <p>{{ stats.total_predictions }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Average Marks</h5>
+                        <p>{{ stats.avg_marks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+body { background-color: #f8f9fa; }
+.hero { background: linear-gradient(to right, #007bff, #0056b3); color: white; border-radius: 10px; }
+.card { border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.btn-primary { border-radius: 25px; }
+.progress-bar { background-color: #28a745; }
+.badge { font-size: 1.2em; }

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>At-Risk Students</h5>
+                <p>{{ at_risk }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Critical Students</h5>
+                <p>{{ critical }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<h3>Recent Predictions</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Category</th>
+            <th>Suggestions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history %}
+        <tr>
+            <td>{{ item.get('user', 'Unknown') }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.suggestions[0] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
